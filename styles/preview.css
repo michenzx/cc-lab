@@ -1,0 +1,9 @@
+/* Scale embedded p5 canvases to their frames without changing sketch coordinates. */
+@media screen {
+  body { margin: 0; }
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+  }
+}

@@ -1,92 +1,12 @@
-body.about-page {
-    --about-width: 80%;
-    --about-title-size: 30.8px;
-    --about-heading-size: 22.4px;
-    --about-copy-size: 14px;
-    --about-paragraph-leading: 1.6;
-    --about-list-leading: 1.5;
-    width: auto;
-    max-width: none;
-}
-
-.about-page > header,
-.about-page > footer {
-    width: 45%;
-    max-width: 1440px;
-    margin: 0 auto;
-}
-
-.about-page > main {
-    box-sizing: border-box;
-    width: var(--about-width);
-    max-width: 1440px;
-    margin-inline: auto;
-    font-family: Courier, 'New Courier', Monaco, monospace;
-    font-size: 14px;
-}
-
-.about-page main h1 {
-    font-size: var(--about-title-size);
-    line-height: 1.2;
-    letter-spacing: 0.03em;
-    margin-top: 0;
-    margin-bottom: 0.8em;
-}
-
+.about-page main { width: min(100%, 43rem); }
+.about-page main h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3rem); }
 .about-page main h2 {
-    font-size: var(--about-heading-size);
-    line-height: 1.25;
-    margin-top: 2em;
-    margin-bottom: 0.8em;
+  margin: 2rem 0 .7rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.6rem;
 }
-
-.about-page main p {
-    font-size: var(--about-copy-size);
-    line-height: var(--about-paragraph-leading);
-    margin-top: 0;
-    margin-bottom: 1em;
-}
-
-.about-page main ul,
-.about-page main ol {
-    max-width: 75ch;
-}
-
-.about-page main li {
-    font-size: var(--about-copy-size);
-    line-height: var(--about-list-leading);
-    margin-bottom: 0.3em;
-}
-
-@media screen and (max-width: 1024px) {
-    body.about-page {
-        --about-width: 84%;
-        --about-title-size: 28px;
-        --about-heading-size: 21px;
-    }
-}
-
-@media screen and (max-width: 768px) {
-    body.about-page {
-        --about-width: 90%;
-        --about-title-size: 25.2px;
-        --about-heading-size: 18.9px;
-        --about-paragraph-leading: 1.55;
-        --about-list-leading: 1.55;
-    }
-}
-
-@media screen and (max-width: 320px) {
-    body.about-page {
-        --about-width: 94%;
-        --about-title-size: 20.3px;
-        --about-heading-size: 16.8px;
-        --about-copy-size: 13.3px;
-        --about-paragraph-leading: 1.5;
-        --about-list-leading: 1.5;
-    }
-
-    .about-page main h1 {
-        margin-top: 1em;
-    }
-}
+.about-page main p { margin: 0 0 .9rem; }
+.about-page main li + li { margin-top: .35rem; }
+.about-page main :is(ul, ol) { padding-inline-start: 1.3rem; }
+.about-page main li > :is(ul, ol) { margin-top: .35rem; }
