@@ -1,0 +1,56 @@
+html{
+    background-color: black;
+    color: white;
+    
+}
+
+/* sticky navigation bar */
+#main-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+#main-navigation menu {
+    margin-top: 2em;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+    background-color: rgb(0, 0, 0);
+    list-style-type: none;
+}
+
+#main-navigation menu li {
+    display: inline-block;
+}
+
+#main-navigation menu a {
+    display: block;
+    background-color: rgb(255, 255, 255);
+    padding: .5em;
+    margin-right: 1em;
+    text-decoration: none;
+    font-weight: bold;
+    color: black;
+}
+
+body {
+    width: 45%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Keep the footer at the bottom of the shorter Contact page. */
+body.contact-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.contact-page main {
+    flex: 1;
+}
+
+.contact-page main a {
+    color: inherit;
+}
