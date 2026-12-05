@@ -15,11 +15,23 @@ async function setup() {
   imageMode(CENTER);
   noSmooth(); // Keep pixel art sharp instead of blurry
 
-  // p5.js 2.0 uses async and await to load images
-  // Wait until each image is loaded before continuing
-  ceoImg = await loadImage("images/ceo.png");
-  agentImg = await loadImage("images/agent.png");
-  bugImg = await loadImage("images/bug.png");
+  try {
+    [ceoImg, agentImg, bugImg] = await Promise.all([
+      loadImage("images/ceo.png"),
+      loadImage("images/agent.png"),
+      loadImage("images/bug.png")
+    ]);
+  } catch (error) {
+    console.error("Origin Stories artwork could not be loaded.", error);
+    canvas.hide();
+    noLoop();
+
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = "Origin Stories could not load its images. Reload the page to try again.";
+    document.getElementById("sketch-holder").append(message);
+    return;
+  }
 
   // The sound when CEO is in contact with agent
   agentSound = new Audio("sounds/agent_activate.wav");
@@ -93,6 +105,8 @@ function resetGame() {
 // DRAW
 // draw() runs repeatedly and updates the game.
 function draw() {
+  if (!ceo) return;
+
   textFont("monospace");
   textStyle(NORMAL);
 
