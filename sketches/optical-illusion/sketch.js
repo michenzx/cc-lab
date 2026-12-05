@@ -2,8 +2,8 @@ let art, grid;
 
 async function setup() {
   // Load the two images
-  art = await loadImage("images/bg.jpg");
-  grid = await loadImage("images/grid.png");
+  art = await loadImage("sketches/optical-illusion/images/bg.jpg");
+  grid = await loadImage("sketches/optical-illusion/images/grid.png");
 
   // Set up the canvas
   const canvas = createCanvas(600, 600);

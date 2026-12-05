@@ -17,9 +17,9 @@ async function setup() {
 
   try {
     [ceoImg, agentImg, bugImg] = await Promise.all([
-      loadImage("images/ceo.png"),
-      loadImage("images/agent.png"),
-      loadImage("images/bug.png")
+      loadImage("sketches/origin-stories/images/ceo.png"),
+      loadImage("sketches/origin-stories/images/agent.png"),
+      loadImage("sketches/origin-stories/images/bug.png")
     ]);
   } catch (error) {
     console.error("Origin Stories artwork could not be loaded.", error);
@@ -34,10 +34,10 @@ async function setup() {
   }
 
   // The sound when CEO is in contact with agent
-  agentSound = new Audio("sounds/agent_activate.wav");
+  agentSound = new Audio("sketches/origin-stories/sounds/agent_activate.wav");
 
   //The sound when the CEO is in contact with bug
-  bugSound = new Audio("sounds/bug_fix.wav");
+  bugSound = new Audio("sketches/origin-stories/sounds/bug_fix.wav");
 
   // 50% volume
   agentSound.volume = 0.5;
