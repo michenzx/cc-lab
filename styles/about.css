@@ -1,6 +1,6 @@
 .about-page main { width: min(100%, 43rem); }
-.about-page main h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3rem); }
-.about-page main h2 {
+.about-page main .biography-title { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3rem); }
+.about-page main h2:not(.biography-title) {
   margin: 2rem 0 .7rem;
   padding-top: .9rem;
   border-top: 1px solid var(--line);
