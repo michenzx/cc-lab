@@ -167,6 +167,22 @@ body:has(> .work-previews) > :is(header, main, footer) {
   font: .875rem/1.4 var(--mono);
 }
 
+.collage-motion-toggle {
+  position: absolute;
+  z-index: 1;
+  bottom: .5rem;
+  right: clamp(1rem, 5vw, 4rem);
+  min-height: 1.5rem;
+  border: 0;
+  padding: 0 .25rem;
+  background: transparent;
+  color: #e4e1d9;
+  cursor: pointer;
+  font: .75rem/1.4 var(--mono);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
 .collage-viewport {
   width: min(100%, 64rem, 115svh);
   overflow-x: auto;
