@@ -60,46 +60,6 @@ a:focus-visible { outline: 1px dashed currentColor; outline-offset: 4px; }
 }
 
 body > main { flex: 1; min-width: 0; margin-block: 1.8rem 3rem; }
-#all-work {
-  margin-bottom: clamp(2.5rem, 7vw, 5rem);
-  scroll-margin-top: 1.5rem;
-}
-
-#all-work h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-}
-
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 1.5rem clamp(.75rem, 3vw, 1.5rem);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.work-grid a {
-  display: grid;
-  gap: .55rem;
-  color: var(--ink);
-  font: .875rem/1.4 var(--mono);
-  text-decoration: none;
-}
-
-.work-grid a:hover span,
-.work-grid a:focus-visible span {
-  text-decoration: underline;
-}
-
-.work-grid img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  background: #eeece4;
-}
-
 #projects > h2 { margin: 0 0 .6rem; font: .875rem/1.6 var(--mono); }
 
 #projects article {
@@ -207,7 +167,8 @@ body:has(> .work-previews) > :is(header, main, footer) {
 
 .preview-slides { display: flex; }
 
-.preview-slides a {
+.preview-slides > a,
+.preview-collage-slide {
   display: flex;
   flex: 0 0 100%;
   flex-direction: column;
@@ -222,7 +183,7 @@ body:has(> .work-previews) > :is(header, main, footer) {
   font: .875rem/1.45 var(--mono);
 }
 
-.preview-slides img {
+.preview-slides > a img {
   display: block;
   width: auto;
   height: min(64svh, 35rem, 86vw);
@@ -230,10 +191,88 @@ body:has(> .work-previews) > :is(header, main, footer) {
   object-fit: contain;
 }
 
-.preview-slides a:focus-visible { outline-offset: -4px; }
+
+.preview-collage-slide {
+  padding: 3.5rem 1rem 2rem;
+}
+
+.work-collage {
+  position: relative;
+  width: min(100%, 64rem, 115svh);
+  aspect-ratio: 100 / 62;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.work-collage li {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  transform: rotate(var(--tilt));
+}
+
+.work-collage li:nth-child(1) { --x: 5%; --y: 16%; --w: 35%; --tilt: -8deg; }
+.work-collage li:nth-child(2) { --x: 31%; --y: 7%; --w: 25%; --tilt: 9deg; }
+.work-collage li:nth-child(3) { --x: 49%; --y: 22%; --w: 31%; --tilt: -6deg; }
+.work-collage li:nth-child(4) { --x: 78%; --y: 8%; --w: 16%; --tilt: 10deg; }
+.work-collage li:nth-child(5) { --x: 71%; --y: 57%; --w: 22%; --tilt: 7deg; }
+.work-collage li:nth-child(6) { --x: 34%; --y: 55%; --w: 23%; --tilt: -9deg; }
+.work-collage li:nth-child(7) { --x: 11%; --y: 53%; --w: 24%; --tilt: 6deg; }
+
+.work-collage a {
+  position: relative;
+  display: block;
+  padding: clamp(2px, .55vw, 7px);
+  background: var(--paper);
+  color: var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 .4rem 1rem #0006;
+}
+
+.work-collage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work-collage span {
+  position: absolute;
+  inset: auto .25rem .25rem;
+  width: fit-content;
+  max-width: calc(100% - .5rem);
+  padding: .25rem .45rem;
+  background: var(--paper);
+  font: clamp(.7rem, 1.25vw, .875rem)/1.3 var(--mono);
+  opacity: 0;
+}
+
+.work-collage li:hover,
+.work-collage li:focus-within { z-index: 1; }
+
+.work-collage a:hover span,
+.work-collage a:focus-visible span { opacity: 1; }
+
+@media (width < 40rem) and (orientation: portrait) {
+  .work-collage {
+    width: min(100%, 57svh);
+    aspect-ratio: 100 / 119;
+  }
+
+  .work-collage li:nth-child(1) { --x: 5%; --y: 10%; --w: 49%; }
+  .work-collage li:nth-child(2) { --x: 55%; --y: 5%; --w: 35%; }
+  .work-collage li:nth-child(3) { --x: 30%; --y: 33%; --w: 49%; }
+  .work-collage li:nth-child(4) { --x: 77%; --y: 28%; --w: 20%; }
+  .work-collage li:nth-child(5) { --x: 59%; --y: 66%; --w: 36%; }
+  .work-collage li:nth-child(6) { --x: 24%; --y: 66%; --w: 35%; }
+  .work-collage li:nth-child(7) { --x: 4%; --y: 44%; --w: 33%; }
+}
+
+.preview-slides > a:focus-visible { outline-offset: -4px; }
 
 @media (width < 40rem) {
-  .preview-slides img { max-width: 100%; }
+  .preview-slides > a img { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -247,5 +286,6 @@ body:has(> .work-previews) > :is(header, main, footer) {
     scroll-snap-type: none;
   }
 
-  .is-scroll-driven .preview-slides a { height: 100svh; }
+  .is-scroll-driven .preview-slides > a,
+  .is-scroll-driven .preview-collage-slide { height: 100svh; }
 }
