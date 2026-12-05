@@ -105,11 +105,6 @@ iframe[width="600"][height="600"], iframe[width="400"][height="400"] { aspect-ra
 iframe[width="400"][height="400"] { width: min(100%, 25rem); }
 iframe[width="400"][height="600"] { width: min(76%, 25rem); aspect-ratio: 2 / 3; }
 
-figcaption, .project-page main p:has(> a) {
-  margin-top: .5rem;
-  font: .875rem/1.5 var(--mono);
-}
-
 .contact-page main { width: min(100%, 46rem); }
 .contact-page h2 { font-size: 2rem; margin: 0 0 1rem; }
 .contact-page ul { padding-inline-start: 1.15rem; }
@@ -132,7 +127,6 @@ footer p { margin: 0; }
 .project-page main h2 { margin: 0 0 .6rem; font-size: clamp(2rem, 5vw, 3rem); }
 .project-page main p { margin: 0 0 1rem; max-width: 58ch; }
 .project-page main canvas { max-width: 100%; height: auto !important; }
-.project-page main p:has(> a) { order: 1; margin: .5rem 0 0; }
 
 @media (width < 43rem) {
   #projects article { display: block; }
