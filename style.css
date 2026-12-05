@@ -150,6 +150,7 @@ body:has(> .work-previews) > :is(header, main, footer) {
   position: relative;
   display: grid;
   place-items: center;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 100svh;
   padding: 3.5rem 1rem 2rem;
   background: #202020;
@@ -166,9 +167,28 @@ body:has(> .work-previews) > :is(header, main, footer) {
   font: .875rem/1.4 var(--mono);
 }
 
+.collage-viewport {
+  width: min(100%, 64rem, 115svh);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: #999 #353535;
+  color: var(--paper);
+}
+
+.collage-track {
+  width: calc(100% + 8rem);
+  padding-inline: 4rem;
+}
+
+@media (pointer: fine) {
+  .collage-viewport { cursor: grab; }
+  .collage-viewport.is-dragging { cursor: grabbing; user-select: none; }
+  .collage-viewport.is-dragging a { cursor: grabbing; }
+}
+
 .work-collage {
   position: relative;
-  width: min(100%, 64rem, 115svh);
+  width: 100%;
   aspect-ratio: 100 / 62;
   list-style: none;
   margin: 0;
@@ -225,10 +245,14 @@ body:has(> .work-previews) > :is(header, main, footer) {
 .work-collage a:focus-visible span { opacity: 1; }
 
 @media (width < 40rem) and (orientation: portrait) {
-  .work-collage {
-    width: min(100%, 57svh);
-    aspect-ratio: 100 / 119;
+  .collage-viewport { width: 100%; }
+
+  .collage-track {
+    width: max(calc(100% + 1.5rem), min(28.5rem, 58svh));
+    padding-inline: .75rem;
   }
+
+  .work-collage { aspect-ratio: 100 / 119; }
 
   .work-collage li:nth-child(1) { --x: 5%; --y: 10%; --w: 49%; }
   .work-collage li:nth-child(2) { --x: 55%; --y: 5%; --w: 35%; }
