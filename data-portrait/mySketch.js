@@ -17,8 +17,13 @@ let weeklyHours = [
 ];
 
 function setup() {
-  createCanvas(600, 600);
+  const canvas = createCanvas(600, 600);
+  canvas.parent("sketch-holder");
+  describe("Translucent colored shapes fan out like stained glass, representing time spent on five activities over seven days.");
   frameRate(30);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    noLoop();
+  }
 }
 
 function draw() {

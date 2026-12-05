@@ -2,11 +2,17 @@ let art, grid;
 
 async function setup() {
   // Load the two images
-  art = await loadImage(sketchAssets["bg.jpg"]);
-  grid = await loadImage(sketchAssets["grid.png"]);
+  art = await loadImage("images/bg.jpg");
+  grid = await loadImage("images/grid.png");
 
   // Set up the canvas
-  createCanvas(600, 600);
+  const canvas = createCanvas(600, 600);
+  canvas.parent("sketch-holder");
+  describe("A black grid rotates over a colorful image. Concentric circles pulse and colored dots grow when pressed.");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    frameRate(6);
+  }
   imageMode(CENTER);
 }
 

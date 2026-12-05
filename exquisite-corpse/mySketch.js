@@ -1,6 +1,9 @@
 
 function setup() {
-  createCanvas(400, 600);
+  const canvas = createCanvas(400, 600);
+  canvas.parent("sketch-holder");
+  describe("A character with a blue cloud for a head wears a red shirt, green trousers, and black shoes.");
+  noLoop();
 }
 
 function draw() {

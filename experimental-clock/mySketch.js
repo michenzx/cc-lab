@@ -1,5 +1,8 @@
 function setup() {
-  createCanvas(600, 600);
+  const canvas = createCanvas(600, 600);
+  canvas.parent("sketch-holder");
+  describe("A blue drop falls toward a bowl. Blue dots count the hour, the ripple shows the minute, and the height of the drop shows the second.");
+  frameRate(1);
 }
 
 function draw() {

@@ -1,5 +1,7 @@
 function setup() {
-	createCanvas(400, 400);
+	const canvas = createCanvas(400, 400);
+	canvas.parent("sketch-holder");
+	describe("Three wind turbines stand beside blue water under a yellow sun, with a dark deck in the foreground.");
 	noStroke();
 }
 

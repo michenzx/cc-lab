@@ -4,7 +4,9 @@ let bgG = 243;
 let bgB = 128;
 
 function setup() {
-  createCanvas(400, 400);
+  const canvas = createCanvas(400, 400);
+  canvas.parent("sketch-holder");
+  describe("A dark face changes shape and expression as the pointer moves, and its background changes color when pressed.");
 }
 
 function draw() {

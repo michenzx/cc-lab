@@ -7,22 +7,25 @@ let agentSound, bugSound;
 let ceoImg, agentImg, bugImg;
 
 async function setup() {
-  createCanvas(600, 400);
+  const canvas = createCanvas(600, 400);
+  canvas.parent("sketch-holder");
+  canvas.elt.tabIndex = 0;
+  canvas.elt.setAttribute("aria-label", "Origin Stories game");
   rectMode(CENTER);
   imageMode(CENTER);
   noSmooth(); // Keep pixel art sharp instead of blurry
 
   // p5.js 2.0 uses async and await to load images
   // Wait until each image is loaded before continuing
-  ceoImg = await loadImage(originStoryAssets["ceo.png"]);
-  agentImg = await loadImage(originStoryAssets["agent.png"]);
-  bugImg = await loadImage(originStoryAssets["bug.png"]);
+  ceoImg = await loadImage("images/ceo.png");
+  agentImg = await loadImage("images/agent.png");
+  bugImg = await loadImage("images/bug.png");
 
   // The sound when CEO is in contact with agent
-  agentSound = new Audio(originStoryAssets["agent_activate.wav"]);
+  agentSound = new Audio("sounds/agent_activate.wav");
 
   //The sound when the CEO is in contact with bug
-  bugSound = new Audio(originStoryAssets["bug_fix.wav"]);
+  bugSound = new Audio("sounds/bug_fix.wav");
 
   // 50% volume
   agentSound.volume = 0.5;
@@ -533,6 +536,7 @@ function mousePressed() {
 // KEYBOARD CONTROLS
 // keyPressed() runs whenever a key is pressed.
 function keyPressed() {
+  if (document.activeElement?.tagName !== "CANVAS") return;
 
   // Enter starts or restarts the game.
   // We use key === "Enter" for p5.js 2.0.
@@ -548,8 +552,7 @@ function keyPressed() {
   }
 
   // Prevent the arrow keys from scrolling the webpage.
-  if (keyCode === 37 || keyCode === 38 ||
-      keyCode === 39 || keyCode === 40) {
+  if (["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"].includes(key)) {
     return false;
   }
 }
@@ -568,12 +571,13 @@ class CEO {
 
   // Update the CEO's position based on arrow keys
   move() {
+    if (document.activeElement?.tagName !== "CANVAS") return;
 
     // keyIsDown() checks whether a key is being held
-    if (keyIsDown(LEFT_ARROW)) this.x -= 4.5;
-    if (keyIsDown(RIGHT_ARROW)) this.x += 4.5;
-    if (keyIsDown(UP_ARROW)) this.y -= 4.5;
-    if (keyIsDown(DOWN_ARROW)) this.y += 4.5;
+    if (keyIsDown("ArrowLeft")) this.x -= 4.5;
+    if (keyIsDown("ArrowRight")) this.x += 4.5;
+    if (keyIsDown("ArrowUp")) this.y -= 4.5;
+    if (keyIsDown("ArrowDown")) this.y += 4.5;
 
     // Keep the CEO inside the playing area
     // constrain() prevents the player from leaving the screen
