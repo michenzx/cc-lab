@@ -183,28 +183,9 @@ body:has(> .work-previews) > :is(header, main, footer) {
   text-underline-offset: .15em;
 }
 
-.collage-viewport {
-  width: min(100%, 64rem, 115svh);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-color: #999 #353535;
-  color: var(--paper);
-}
-
-.collage-track {
-  width: calc(100% + 8rem);
-  padding-inline: 4rem;
-}
-
-@media (pointer: fine) {
-  .collage-viewport { cursor: grab; }
-  .collage-viewport.is-dragging { cursor: grabbing; user-select: none; }
-  .collage-viewport.is-dragging a { cursor: grabbing; }
-}
-
 .work-collage {
   position: relative;
-  width: 100%;
+  width: min(100%, 64rem, 115svh);
   aspect-ratio: 100 / 62;
   list-style: none;
   margin: 0;
@@ -261,14 +242,10 @@ body:has(> .work-previews) > :is(header, main, footer) {
 .work-collage a:focus-visible span { opacity: 1; }
 
 @media (width < 40rem) and (orientation: portrait) {
-  .collage-viewport { width: 100%; }
-
-  .collage-track {
-    width: max(calc(100% + 1.5rem), min(28.5rem, 58svh));
-    padding-inline: .75rem;
+  .work-collage {
+    width: min(100%, 57svh);
+    aspect-ratio: 100 / 119;
   }
-
-  .work-collage { aspect-ratio: 100 / 119; }
 
   .work-collage li:nth-child(1) { --x: 5%; --y: 10%; --w: 49%; }
   .work-collage li:nth-child(2) { --x: 55%; --y: 5%; --w: 35%; }
@@ -277,4 +254,23 @@ body:has(> .work-previews) > :is(header, main, footer) {
   .work-collage li:nth-child(5) { --x: 59%; --y: 66%; --w: 36%; }
   .work-collage li:nth-child(6) { --x: 24%; --y: 66%; --w: 35%; }
   .work-collage li:nth-child(7) { --x: 4%; --y: 44%; --w: 33%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-collage li {
+    animation: collage-float 4.8s ease-in-out infinite alternate;
+    animation-delay: -2s;
+  }
+
+  .work-collage li:nth-child(3n) { animation-delay: -3.5s; }
+  .work-collage li:nth-child(3n + 1) { animation-delay: -.5s; }
+
+  .work-previews.is-motion-paused li,
+  .work-collage li:hover,
+  .work-collage li:focus-within { animation-play-state: paused; }
+}
+
+@keyframes collage-float {
+  from { translate: 0 -6px; }
+  to { translate: 0 6px; }
 }
